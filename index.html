@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-view="home" data-theme="home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Riddhu — 19th Birthday Story</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="portrait-data.js"></script>
+  <script defer src="media-manifest.js"></script>
+  <script defer src="audio-manager.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="riddhu-album.js"></script>
+  <script defer src="day-mode.js"></script>
+  <script defer src="night-mode.js"></script>
+  <script defer src="birthday-gate.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Unified Glassmorphic Top Bar (Sticky on Home/Day, Fixed Floating on Night) -->
+  <header id="appTopBar" class="top-bar" role="banner">
+    <div class="top-bar-left">
+      <button id="brandHomeBtn" class="brand-badge" type="button" data-view-target="home" aria-label="Go to Home Gallery">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <span class="brand-text">Riddhu · 19</span>
+      </button>
+      <nav id="viewNav" class="view-nav" aria-label="Primary views">
+        <button id="navHomeBtn" class="nav-pill is-active" type="button" data-view-target="home" aria-pressed="true">Home</button>
+        <button id="navDayBtn" class="nav-pill" type="button" data-view-target="day" aria-pressed="false">Day Story</button>
+        <button id="navNightBtn" class="nav-pill" type="button" data-view-target="night" aria-pressed="false">Night Diamonds</button>
+      </nav>
+    </div>
+
+    <!-- Integrated Music / Audio Control Pill -->
+    <div id="audioPill" class="audio-pill" role="region" aria-label="Music player controls">
+      <button id="audioPlayPauseBtn" class="audio-ctrl-btn" type="button" aria-label="Play or pause chapter song">
+        <span id="audioPlayIcon" aria-hidden="true">▶</span>
+        <span class="song-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div id="audioTrackInfo" class="audio-track-info">
+        <div class="audio-track-row">
+          <span id="audioSongTitle" class="audio-song-title">Tera Hone Laga Hoon</span>
+          <span id="audioSongArtist" class="audio-song-artist">Atif Aslam &amp; Alisha Chinai</span>
+          <span id="audioSongMood" class="audio-badge audio-badge-mood">Dreamy Romance</span>
+          <span id="audioChorusBadge" class="audio-badge audio-badge-chorus">0:55–1:30</span>
+        </div>
+        <div id="audioStatusHint" class="audio-status-hint">Tap ▶ to unlock music</div>
+      </div>
+      <button id="audioMuteBtn" class="audio-ctrl-btn audio-mute-btn" type="button" aria-label="Mute or unmute music" aria-pressed="false">
+        <span id="audioMuteIcon" aria-hidden="true">♪</span>
+        <span id="audioMuteLabel" class="audio-mute-label">On</span>
+      </button>
+      <a
+        id="audioRituneLink"
+        class="ritune-link"
+        href="https://t105d86n98z1-d.space-z.ai"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >Listen on RiTune ↗</a>
+    </div>
+  </header>
+
+  <!-- Main Multi-View Container -->
+  <main id="appMain" class="app-main">
+    <!-- View 1: Home Art Gallery (M2 expands gallery.js inside mount points) -->
+    <section id="homeView" class="app-view view-home" data-view-panel="home" aria-label="Home Art Gallery">
+      <div id="homeHeroMount" class="home-hero-mount"></div>
+      <div id="homeAlbumMount" class="home-album-mount"></div>
+      <div id="galleryControlsMount" class="gallery-controls-mount"></div>
+      <div id="galleryGridMount" class="gallery-grid-mount"></div>
+    </section>
+
+    <!-- View 2: Scrollable Day Mode Story (M3 expands day-mode.js inside mount point) -->
+    <section id="dayView" class="app-view view-day" data-view-panel="day" aria-label="Day Mode Love Story" hidden>
+      <div id="dayStoryMount" class="day-story-mount"></div>
+    </section>
+
+    <!-- View 3: Preserved Night Mode Diamond Experience (R3 isolated under #nightView) -->
+    <section id="nightView" class="app-view view-night" data-view-panel="night" aria-label="Night Diamonds Story" hidden>
+      <canvas id="storyCanvas" aria-label="Interactive starry diamond story visuals"></canvas>
+      <div id="chapterStamp" class="chapter-stamp">✦ CHAPTER I OF VII</div>
+      <nav id="progressRail" class="progress-rail" aria-label="Night story chapters"></nav>
+      <div id="storyScroll" class="story-scroll" aria-label="Night story chapters"></div>
+      <div id="scrollCue" class="scroll-cue" aria-hidden="true">
+        <span>Scroll down</span>
+        <span class="cue-arrow">↓</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Lightbox Portal (used by gallery.js) -->
+  <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden></div>
+</body>
+</html>
